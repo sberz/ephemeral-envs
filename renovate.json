@@ -11,5 +11,15 @@
 	"semanticCommits": "enabled",
 	"addLabels": ["dependencies"],
 	"assignees": ["sberz"],
-	"reviewers": ["sberz"]
+	"reviewers": ["sberz"],
+	"customManagers": [
+		{
+			"customType": "regex",
+			"managerFilePatterns": ["/^scripts/test-cluster\\.sh$/"],
+			"matchStrings": [
+				"https:\\/\\/github\\.com\\/(?<depName>.*\\/.*?)\\/releases\\/download\\/(?<currentValue>.*?)\\/"
+			],
+			"datasourceTemplate": "github-releases"
+		}
+	]
 }
